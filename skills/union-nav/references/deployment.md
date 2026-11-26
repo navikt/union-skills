@@ -1,0 +1,73 @@
+# Deployment and domains
+
+Fetch the [NAV deployment guide](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/deploy.md)
+and relevant [`union-deploy`](https://github.com/navikt/union-deploy) examples before
+writing CI configuration. For SDK discovery, remote-task references, and versions,
+use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
+
+## Supported path
+
+- Production task deployment must go through GitHub Actions. The caller repository
+  must be authorized for the Union project. Use the maintained reusable workflow;
+  verify inputs, release reference, and permissions rather than copying old YAML.
+- Call Union's reusable deployment workflow by its documented supported release
+  tag (currently `@v2` in `union-deploy`). Do not resolve or replace it with a
+  commit SHA: the self-hosted runner's allowed-workflow configuration does not
+  support SHA references. This exception covers only that workflow, not other
+  GitHub Actions dependencies.
+- Deploy/register is not run/execute. Permission to edit a workflow does not imply
+  permission to push, trigger CI, run tasks, or change production schedules.
+- Use NAV setup for local development deploy/run and UTSA deployment. Task
+  deployment and `union-config` deployment are separate operations.
+- User domains (`development`, `staging`, `production`) live on the production
+  platform. Do not copy platform-team development endpoint/overlay settings into
+  user guidance or invent domain differences.
+
+## CI, source inclusion, and runtime images
+
+- Determine which task file and environments the deploy command discovers; do not
+  assume all Python files or remotely referenced tasks are deployed together.
+- CI installs dependencies to import task definitions and execute deployment.
+  Runtime images separately require the source and dependencies tasks use.
+- Check `working-directory`: CLI file inputs and paths used during import/build
+  must resolve from the actual working directory, not automatically from each
+  Python file's directory. Preserve appropriate package/import conventions.
+- Dependency-group selection in CI does not automatically select image dependencies.
+  Workspace-member deployment does not automatically include sibling source.
+- Remote image building happens through Union's supported builder, not ordinary
+  image construction on the GitHub Actions runner. Build access/credentials differ
+  from runtime task identity and networking.
+- Remote Python builds use the Artifact Keeper PyPI proxy, without direct
+  `pythonhosted.org` access. Do not specify `uvlock` in `with_uv_project` for now;
+  a local lockfile can remain but must not be assumed to govern the remote build.
+- The guide rechecked on 2026-11-13 states the workflow does not use `uv.lock` and
+  resolves CI dependencies anew. Recheck live behavior before claiming local/CI/
+  image version consistency.
+
+## Remote tasks, configuration, and execution
+
+- Verify remote task identity, project/domain, version policy, interface, access,
+  and deployment order. `latest` may be convenient but is not a universal policy;
+  repository source does not prove the interface deployed in Union.
+- Keep code/behavior consistent across domains where practical. Use only evidenced
+  or user-required configuration differences, preserving parsing and precedence.
+  Runtime secrets must not be assumed available at import/deployment time.
+- Trigger management is separate from runtime configuration. Do not add/enable
+  schedules, calendars, or artifact triggers without a requirement and approval.
+- Recommend development/test-data validation; read
+  [execution guidance](execution-and-validation.md) before running anything.
+- Direct API access is not self-service. CI's credential flow is not an invitation
+  to retrieve/provision API keys for task-side integrations; contact the platform
+  team. Custom images and unsupported connectivity also require escalation.
+
+## Maintained deployment variants
+
+Use [`union-deploy`](https://github.com/navikt/union-deploy) for requirements files,
+`pyproject.toml`, dependency groups, multiple environments, workspace members,
+and supported ContainerTask examples. Choose only what the project needs.
+Do not use deployment examples from `union-nav-shared` as CI guidance for now.
+
+For failures, identify the failing stage: authorization, CI import/dependencies,
+file/working-directory resolution, remote build, registration, or runtime execution.
+Request sanitized evidence and do not solve platform restrictions through pod or
+registry workarounds.
