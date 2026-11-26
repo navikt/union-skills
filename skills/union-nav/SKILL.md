@@ -48,9 +48,10 @@ this skill.
 - Do not bypass platform controls: no Istio disabling, risky pod overrides,
   node-scheduling changes, arbitrary pod labels, unauthorized registries, copied
   image-pull secrets, or network-dependent init-container workarounds.
-- Remote Python builds use the Artifact Keeper PyPI proxy, not direct
-  `pythonhosted.org` access. **Do not pass `uvlock` to `with_uv_project` for now.**
-  Local lockfiles may remain; do not claim they govern the remote image build.
+- Remote Python builds must use the Artifact Keeper PyPI proxy, not direct
+  `pythonhosted.org` access. Keep the project's dependency setup: a `uv.lock`
+  beside `pyproject.toml` is not a reason to switch to `requirements.txt`.
+  See [lockfiles and remote builds](references/tasks-and-environments.md#lockfiles-and-remote-builds).
 - Network reachability is not source authorization. Use supported keyless identity
   where available; credentials are not a workaround for missing IAM permissions.
 - Keep secrets out of ordinary task inputs, version-controlled values, logs, and

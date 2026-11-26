@@ -58,10 +58,13 @@ code template. Inspect current examples rather than prescribing remembered synta
   dependencies according to the workload, not one mandatory repository-wide scheme.
 - **Use the selected dependency file/groups as the runtime dependency source of
   truth.** If creating/using a task `pyproject.toml`, normally install it through
-  `default_image().with_uv_project(..., secret_mounts=PYPI_INDEX_SECRET)`, without
-  `uvlock`; select appropriate groups when needed. Use the corresponding file-based
+  `default_image().with_uv_project(..., secret_mounts=PYPI_INDEX_SECRET)`;
+  select appropriate groups when needed. Use the corresponding file-based
   image API for requirements files. Do not also hardcode the same dependencies
   and versions in `with_pip_packages()` as a competing installation list.
+- Preserve an existing task's dependency format and lockfile. For a new smoke
+  test, follow the closest maintained example and repository conventions; both
+  `pyproject.toml` and `requirements.txt` are valid.
 - `with_pip_packages()` is available for deliberate small additions, not accidental
   duplication of an existing task dependency declaration. Document why an addition
   is outside the selected file/groups when that distinction matters.
@@ -77,12 +80,24 @@ code template. Inspect current examples rather than prescribing remembered synta
   needs, not merely because code is in a separate file.
 - Verify source inclusion, working directory, import paths, environment discovery,
   and group selection. Local imports do not establish remote code distribution.
-- **Do not pass `uvlock` to `with_uv_project` in remote image definitions for now.**
-  Keep `uv.lock` for local development if the repository uses it; do not remove it
-  or claim that it controls CI or remote-image dependency resolution.
 - CI import/deploy dependencies and task-image runtime dependencies are separate;
   see [deployment guidance](deployment.md). Preserve existing update automation
   where supported, without speculative build/cache optimization.
+
+### Lockfiles and remote builds
+
+- Depending on the Flyte SDK version, `with_uv_project` may discover an adjacent
+  `uv.lock` or accept one explicitly via `uvlock`. Neither is inherently a
+  problem: a NAV remote-build test observed the builder using the configured
+  default index with a lockfile that referenced public PyPI.
+- Public PyPI URLs in `uv.lock` alone do not show where the builder fetches
+  packages. When validating or troubleshooting a remote build, check the
+  effective index and build behavior for the project's SDK, helper, and build
+  configuration. Do not assume all versions or dependency sources behave alike.
+  Verify whether locked versions are honored separately from which index is used.
+- Do not remove a lockfile or convert to `requirements.txt` just because Flyte
+  detects it. Consider a requirements file as a fallback for a demonstrated
+  incompatibility. A local smoke test does not validate remote image resolution.
 
 ## Approved image/build path
 
@@ -98,8 +113,8 @@ code template. Inspect current examples rather than prescribing remembered synta
 - Remote Python builds resolve dependencies only through the Artifact Keeper PyPI
   proxy and cannot rely on direct `pythonhosted.org` access. Use the documented
   proxy/build-secret configuration, typically through `PYPI_INDEX_SECRET` in
-  maintained helper examples. Do not introduce direct-index or locked-download
-  workarounds; escalate unmet build needs to the platform team.
+  maintained helper examples. Do not bypass the proxy to make a build work;
+  escalate unmet build needs to the platform team.
 - Keep execution defaults unless the workload needs explicit settings. Do not add
   a cache override or other tuning to a read-only BigQuery task by habit.
 - Inventory required Python/native dependencies, binaries, certificates, and source

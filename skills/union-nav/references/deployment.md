@@ -38,8 +38,9 @@ use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
   image construction on the GitHub Actions runner. Build access/credentials differ
   from runtime task identity and networking.
 - Remote Python builds use the Artifact Keeper PyPI proxy, without direct
-  `pythonhosted.org` access. Do not specify `uvlock` in `with_uv_project` for now;
-  a local lockfile can remain but must not be assumed to govern the remote build.
+  `pythonhosted.org` access. A `uv.lock` can be compatible with that path; see
+  [lockfiles and remote builds](tasks-and-environments.md#lockfiles-and-remote-builds).
+  A successful local run does not verify the remote build's index or versions.
 - The guide rechecked on 2026-11-13 states the workflow does not use `uv.lock` and
   resolves CI dependencies anew. Recheck live behavior before claiming local/CI/
   image version consistency.
