@@ -20,7 +20,8 @@ this skill.
    this skill directory; supporting files are not loaded automatically.
    For task creation, inspect a relevant maintained test-task example and the
    `nav-union` helper before choosing image/environment code. Prefer
-   `nav_union.utils.default_image()` over the generic `oppsett.md` task template.
+   `nav_union.utils.default_image()` for ordinary Python tasks, as shown in the
+   NAV quickstart.
    Use the selected dependency file/groups for runtime installation, not a competing
    hardcoded package list. Check current releases and resolved versions rather
    than inventing remembered minimums; do not assume the base image's SDK version.
@@ -91,10 +92,13 @@ Combine references only as needed; e.g. shared-task access may also require setu
   [llms.txt](https://www.union.ai/docs/v2/union/llms.txt) to locate a topic. Fetch
   only relevant pages, following their Markdown links; fall back to HTML if a
   Markdown endpoint is unavailable. Upstream documentation is not proof of NAV support.
-- NAV recipes: [setup](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md),
-  [deployment](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/deploy.md),
-  and their relevant maintained links. Do not treat the rest of that Union docs
-  directory as authoritative by default; some pages do not reflect the platform.
+- NAV recipes: start at the [Union docs index](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/index.md)
+  or go directly to [project onboarding](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/prosjekt.md),
+  the [first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md),
+  [networking and service accounts (UTSA)](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/nettverk.md),
+  or [deployment](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/deploy.md).
+  Do not treat other pages in that directory as authoritative by default; some
+  pages do not reflect the platform.
 - Check live sources. For private GitHub reads, use available authenticated access
   if authorized; an anonymous 404 may be an access issue, not a removed document.
   State inaccessible/conflicting evidence instead of guessing or bypassing it.

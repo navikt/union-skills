@@ -1,8 +1,9 @@
 # Setup and access
 
-Fetch [NAV setup](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
-for current onboarding, CLI configuration, manifest syntax, identity, and secrets.
-Do not copy an old recipe without checking it. Read only relevant sections.
+Fetch [project onboarding](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/prosjekt.md)
+for project requests and roles, the [first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
+for CLI configuration and secrets, and [networking and service accounts (UTSA)](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/nettverk.md)
+for manifest syntax, identity, and egress. Read only the sections relevant to the request.
 
 ## Onboarding and identity
 
@@ -94,8 +95,8 @@ targets; production writes are not connectivity probes.
 
 For implementation uncertainty only, inspect
 [`union-operator`](https://github.com/navikt/union-operator),
-[production egress declarations](https://github.com/navikt/dataplattform-iac/tree/main/deployment/platform/istio-egress/union-restricted-prod),
-or [Union Helm configuration](https://github.com/navikt/dataplattform-iac/tree/main/deployment/platform/union).
+[production egress declarations](https://github.com/navikt/dataplattform-iac/tree/main/deployment/manifests/union/istio-egress/union-restricted-prod),
+or [Union Helm configuration](https://github.com/navikt/dataplattform-iac/tree/main/deployment/manifests/union).
 Use production overlays with inherited base values. Do not require a broad Istio
 audit or copy platform-internal diagnostic infrastructure into user projects.
 

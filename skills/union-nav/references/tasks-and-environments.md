@@ -4,11 +4,10 @@ For concrete task/composition/environment APIs, navigate the
 [official Union v2 guide](https://www.union.ai/docs/v2/union/user-guide/).
 For task/environment code, first inspect a relevant
 [maintained test-task example](examples.md) and
-[`nav-union`](https://github.com/navikt/nav-union). Prefer NAV image helpers over
-the generic task template in `oppsett.md`. The
-[NAV setup guide](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
-remains authoritative for onboarding and platform configuration, not the default
-code template. Inspect current examples rather than prescribing remembered syntax.
+[`nav-union`](https://github.com/navikt/nav-union). The
+[NAV first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
+shows the standard image and dependency setup with `default_image()` and
+`with_uv_project()`. Use current examples for workload-specific code.
 
 ## Code placement and scope
 
@@ -80,6 +79,15 @@ code template. Inspect current examples rather than prescribing remembered synta
   needs, not merely because code is in a separate file.
 - Verify source inclusion, working directory, import paths, environment discovery,
   and group selection. Local imports do not establish remote code distribution.
+- Keep normal source bundling when the task and its same-repository workload
+  imports are covered by the selected bundle root. Do not add `TaskEnvironment.include`,
+  image source-copy layers, or `copy_style` overrides unless a required file would
+  otherwise be missed or an existing deployment convention requires it. Verify
+  the bundle root separately. Pass a build-only manifest to the image builder;
+  do not also bundle it at runtime unless the task needs it there. Check the
+  [Flyte packaging guide](https://www.union.ai/docs/v2/union/user-guide/tasks/task-deployment/packaging.md)
+  for the project's SDK when a runtime asset (such as a SQL or template file)
+  needs explicit packaging.
 - CI import/deploy dependencies and task-image runtime dependencies are separate;
   see [deployment guidance](deployment.md). Preserve existing update automation
   where supported, without speculative build/cache optimization.

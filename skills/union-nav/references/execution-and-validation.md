@@ -1,8 +1,9 @@
 # Execution safety and validation
 
 Check current APIs and defaults in the
-[official Union v2 guide](https://www.union.ai/docs/v2/union/user-guide/) and
-[NAV setup](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md).
+[official Union v2 guide](https://www.union.ai/docs/v2/union/user-guide/).
+For local runs and task resource settings on NAV, see the
+[first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md).
 Do not prescribe universal numerical retry, timeout, or resource defaults.
 
 ## Settings and side effects

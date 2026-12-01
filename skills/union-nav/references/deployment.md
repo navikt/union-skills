@@ -17,8 +17,9 @@ use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
   GitHub Actions dependencies.
 - Deploy/register is not run/execute. Permission to edit a workflow does not imply
   permission to push, trigger CI, run tasks, or change production schedules.
-- Use NAV setup for local development deploy/run and UTSA deployment. Task
-  deployment and `union-config` deployment are separate operations.
+- Use the [first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
+  for local development deploy/run and the [UTSA guide](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/nettverk.md)
+  for `union-config`. Task deployment and UTSA deployment are separate operations.
 - User domains (`development`, `staging`, `production`) live on the production
   platform. Do not copy platform-team development endpoint/overlay settings into
   user guidance or invent domain differences.
@@ -27,6 +28,10 @@ use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
 
 - Determine which task file and environments the deploy command discovers; do not
   assume all Python files or remotely referenced tasks are deployed together.
+- In a first-deployment handoff, name the task definition the deploy command
+  must discover and the local workload modules it imports. Verify the selected
+  bundle root covers both; don't add packaging overrides just to satisfy this
+  check. If packaging hasn't been checked, say what remains unverified.
 - CI installs dependencies to import task definitions and execute deployment.
   Runtime images separately require the source and dependencies tasks use.
 - Check `working-directory`: CLI file inputs and paths used during import/build
@@ -41,7 +46,7 @@ use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
   `pythonhosted.org` access. A `uv.lock` can be compatible with that path; see
   [lockfiles and remote builds](tasks-and-environments.md#lockfiles-and-remote-builds).
   A successful local run does not verify the remote build's index or versions.
-- The guide rechecked on 2026-11-13 states the workflow does not use `uv.lock` and
+- The NAV deployment guide states the workflow does not use `uv.lock` and
   resolves CI dependencies anew. Recheck live behavior before claiming local/CI/
   image version consistency.
 
