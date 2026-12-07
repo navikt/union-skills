@@ -10,11 +10,15 @@ use current [official v2 docs](https://www.union.ai/docs/v2/union/user-guide/).
 - Production task deployment must go through GitHub Actions. The caller repository
   must be authorized for the Union project. Use the maintained reusable workflow;
   verify inputs, release reference, and permissions rather than copying old YAML.
-- Call Union's reusable deployment workflow by its documented supported release
-  tag (currently `@v2` in `union-deploy`). Do not resolve or replace it with a
-  commit SHA: the self-hosted runner's allowed-workflow configuration does not
-  support SHA references. This exception covers only that workflow, not other
-  GitHub Actions dependencies.
+- For new CI configuration, prefer pinning `union-deploy`'s reusable workflows
+  to the full commit SHA of the latest supported release for each workflow.
+  Resolve the release tags separately: `v2` for `deploy.yaml` and `run-v1` for
+  `run.yaml` (for example, `gh api repos/navikt/union-deploy/commits/v2 --jq .sha`).
+  Check that the exact `workflow-path@SHA` is in the
+  [`dataplattform-runner` allowlist](https://github.com/navikt/dataplattform-iac/blob/main/environment/sandbox/features/arc/terragrunt.hcl)
+  before using it in a job's `uses:`. The supported release tags still work;
+  if the latest release SHA is missing from the allowlist, use the supported tag
+  or ask the platform team to allow the SHA if an immutable pin is required.
 - Deploy/register is not run/execute. Permission to edit a workflow does not imply
   permission to push, trigger CI, run tasks, or change production schedules.
 - Use the [first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md)
