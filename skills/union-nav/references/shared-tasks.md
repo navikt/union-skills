@@ -71,7 +71,7 @@ Ignore this repository's deployment examples for now: use the NAV deployment gui
 | [`sftp`](https://github.com/navikt/union-nav-shared/tree/main/tasks/sftp) | `sftp.read_file` | Remote file → Flyte File; mounted base64-encoded RSA/Ed25519 private key; text-only UTF-8 behavior at review. **Security note below is mandatory.** |
 | Same directory | `sftp.write_file` | Flyte File → remote path; mounted key; check overwrite/retry behavior. **Security note below is mandatory.** |
 | [`quarto-publish`](https://github.com/navikt/union-nav-shared/tree/main/tasks/quarto-publish) | `quarto.publish` | Publishes rendered directory; production target is the default; secret injection required. |
-| [`slack`](https://github.com/navikt/union-nav-shared/tree/main/tasks/slack) | `slack.post_message` | Posts message/channel with `slack-token` secret; preferred current Slack-posting approach. |
+| [`slack`](https://github.com/navikt/union-nav-shared/tree/main/tasks/slack) | `slack.post_message` | Preferred for posting from task code; takes a message and channel and uses the `slack-token` secret. |
 
 Before invoking, assess side effects, sensitive payload persistence, retries,
 concurrency, and failure reporting. Do not introduce integrations or new output/
@@ -128,9 +128,24 @@ Rendering/publication needs explicit directory transfer, not a shared local path
 
 ## Slack and notifications
 
-Use the shared Slack task/current consumer example for posting messages. Custom
-report design stays team-owned. Common run-notification guidance remains deferred;
-do not assume upstream notifications or embedded examples are ready for general use.
+For **final status of a triggered run**, prefer Union's native trigger notifications.
+Configure the terminal phases you need (success, failure, timeout, or abort) in
+`flyte.Trigger.notifications`. Union's control plane sends the notification, so
+it can report failures before task code starts or outside that code. Notifications
+attached to a trigger apply to runs started by that trigger. Their message templates
+can use run metadata such as the run name and phase; they cannot access task data.
+
+For Slack delivery, follow the
+[NAV notifications guide](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/notifikasjoner.md):
+use `flyte.notify.Webhook` with `https://notifications.intern.data.nav.no/slack/<channel>`.
+For a private channel, add the **Union notifier** app to the channel. Check the
+[Union trigger notification reference](https://www.union.ai/docs/v2/union/user-guide/triggers/trigger-notifications/)
+and the [NAV task example](https://github.com/navikt/union-dataplattform-test-tasks/blob/2e13f0e44e1a661733748c4d161475b73a0c8918/tasks/notification/task.py)
+for SDK syntax and template variables. Include error text only when it is safe to
+share in Slack.
+
+For **messages that use data available inside a task**, such as a custom report,
+prefer the shared `slack.post_message` task. Custom report design stays team-owned.
 
 At review, Slack task checks HTTP status but not the JSON `ok` field. An HTTP-200
 API rejection may still produce success; highlight relevant delivery-validation

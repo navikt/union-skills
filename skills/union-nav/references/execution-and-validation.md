@@ -95,6 +95,7 @@ and exception messages that echo records or request bodies.
   is not permission to deploy, run, or change infrastructure/triggers. Preserve
   scope and existing specific approval without asking again for routine edits.
 
-For current Slack posting and integration caveats, read
-[shared tasks](shared-tasks.md). Common run notifications remain deferred; do not
-treat existing embedded notification examples as a platform-wide recommendation.
+For final status alerts, prefer native Union trigger notifications so early
+failures and failures outside task code can be reported. For messages posted
+from task code, use the shared Slack task. See
+[Slack and notifications](shared-tasks.md#slack-and-notifications).

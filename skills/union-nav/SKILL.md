@@ -1,6 +1,6 @@
 ---
 name: union-nav
-description: Create, configure, deploy, and troubleshoot Union/Flyte workloads on NAV's self-hosted platform. Use for NAV Union tasks, composition, environments, pip/uv dependencies, images, UTSA networking, identity/IAM, secrets, CI deployment, shared remote tasks, Slack posting, and execution safety.
+description: Create, configure, deploy, and troubleshoot Union/Flyte workloads on NAV's self-hosted platform. Use for NAV Union tasks, composition, environments, pip/uv dependencies, images, UTSA networking, identity/IAM, secrets, CI deployment, shared remote tasks, Slack posting, run notifications, and execution safety.
 license: MIT
 ---
 
@@ -80,7 +80,8 @@ this skill.
 | Retries, partial failure, resources/timeouts, caching, files, testing and safe execution | [Execution and validation](references/execution-and-validation.md) |
 | Deploy/register, CI paths, discovery, versions, domain configuration, deployed execution | [Deployment](references/deployment.md) |
 | Find an example, dbt/notebooks/R/Quarto/GPU, parallel execution | [Examples](references/examples.md) |
-| Reuse an integration, Oracle/Cloud SQL/GCS/BigQuery/SFTP, Slack posting, Quarto publication | [Shared tasks](references/shared-tasks.md) |
+| Slack alerts for final run status or messages from task code | [Slack and notifications](references/shared-tasks.md#slack-and-notifications) |
+| Reuse an integration, Oracle/Cloud SQL/GCS/BigQuery/SFTP, Quarto publication | [Shared tasks](references/shared-tasks.md) |
 
 Combine references only as needed; e.g. shared-task access may also require setup.
 
@@ -96,6 +97,7 @@ Combine references only as needed; e.g. shared-task access may also require setu
   or go directly to [project onboarding](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/prosjekt.md),
   the [first-task quickstart](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/oppsett.md),
   [networking and service accounts (UTSA)](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/nettverk.md),
+  [Slack notifications](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/notifikasjoner.md),
   or [deployment](https://github.com/navikt/dataplattform-iac/blob/main/docs/produkter/union/deploy.md).
   Do not treat other pages in that directory as authoritative by default; some
   pages do not reflect the platform.
@@ -105,6 +107,5 @@ Combine references only as needed; e.g. shared-task access may also require setu
 - Direct Union API access and custom images are not self-service: contact the
   platform team. External TCP is currently unsupported by `externalAllowlist`:
   escalate, never reclassify a host to bypass restrictions.
-- As of 2026-11-13, common run notifications and Informatica image/invocation
-  guidance remain unresolved. Do not promise those features. Slack posting has a
-  current shared-task recommendation; recheck live guidance when relevant.
+- As of 2026-11-13, Informatica image and invocation guidance remains unresolved.
+  Recheck with the platform team when relevant.
